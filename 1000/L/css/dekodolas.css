@@ -1,0 +1,24 @@
+/* Kiegészítés a korábbi lebegopontos.css stíluslaphoz. */
+#bit-editor { gap: 12px; padding: 8px 4px 15px; }
+#bit-editor .group small { font-size: 13px; font-weight: 700; }
+#bit-editor input.bit { flex: none; min-width: 0; width: 26px; height: 38px; padding: 0; text-align: center; border-radius: 5px; caret-color: var(--blue); }
+#bit-editor input.bit:focus { outline: 2px solid var(--blue); outline-offset: 2px; }
+#bit-editor input.bit::placeholder { color: #78889a; }
+.example-list { display:flex; flex-wrap:wrap; gap:7px; align-items:center; margin-top:17px; }
+.example-list button { font-size:13px; padding:6px 10px; }
+.decode-bits { margin: 8px 0; }
+.decode-bits .bit { flex:none; }
+.decode-bits .active-group { outline:2px solid #72879a; outline-offset:4px; border-radius:5px; }
+.decode-bits .dim-group { opacity:.65; }
+.decode-formula sup { font-size:.72em; line-height:0; }
+.decode-formula { overflow-wrap:anywhere; }
+.decode-formula .implicit { color:var(--green); font-weight:800; }
+.decode-shift { font-family:ui-monospace,Consolas,monospace; line-height:1.9; overflow-wrap:anywhere; }
+.decode-shift .binary-point { color:var(--red); font-weight:900; background:#fbe9e8; border-radius:3px; }
+.decode-result { font-size:clamp(20px,3vw,32px); line-height:1.45; }
+.decode-table td,.decode-table th { white-space:nowrap; }
+.decode-table td:last-child { white-space:normal; overflow-wrap:anywhere; min-width:125px; }
+.decode-table tr.zero-bit { color:var(--muted); }
+.decode-table tr.one-bit { background:#f1faf5; }
+.decode-caption { font-size:13px; color:var(--muted); }
+@media (max-width:650px) { #bit-editor input.bit { width:25px; } }

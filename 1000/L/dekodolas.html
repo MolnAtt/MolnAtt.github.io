@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="hu">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Bitsorozat értelmezése – IEEE 754</title>
+  <link rel="stylesheet" href="css/lebegopontos.css">
+  <link rel="stylesheet" href="css/dekodolas.css">
+  <script defer src="js/dekodolas.js"></script>
+</head>
+<body>
+<main>
+  <a href="index.html">← Feladattípusok</a>
+  <header>
+    <p class="eyebrow">2. feladattípus · IEEE 754 binary32</p>
+    <h1>Bitsorozat értelmezése</h1>
+    <p>Milyen decimális számot ábrázol a megadott 32 bites lebegőpontos számalak?</p>
+  </header>
+  <section class="panel">
+    <form id="decode-form" novalidate>
+      <h2>32 bites számalak</h2>
+      <div id="bit-editor" class="bitrow" aria-label="A 32 bit szerkesztése"></div>
+      <p class="hint" id="progress"></p>
+      <p class="hint">Írj be 0-t vagy 1-et: a kurzor automatikusan a következő kockára ugrik. A nyílbillentyűkkel mozoghatsz; teljes bitsorozatot is beilleszthetsz (Ctrl+V).</p>
+      <div class="controls">
+        <button type="submit">Megoldás megjelenítése</button>
+        <button type="button" class="secondary" id="random">Új feladat</button>
+        <button type="button" class="secondary" id="clear">Bitek törlése</button>
+      </div>
+      <div class="example-list">
+        <span class="hint">Példák betöltése:</span>
+        <button type="button" class="secondary" data-bits="01000001010110000000000000000000">Pozitív szám</button>
+        <button type="button" class="secondary" data-bits="11000001110000001100110011001100">−24,1 levágott alakja</button>
+        <button type="button" class="secondary" data-bits="00111110001000000000000000000000">1-nél kisebb szám</button>
+        <button type="button" class="secondary" data-bits="00000000000000000000000000000000">Nulla</button>
+        <button type="button" class="secondary" data-bits="00000000010000000000000000000000">Szubnormális</button>
+        <button type="button" class="secondary" data-bits="01111111100000000000000000000000">Végtelen</button>
+        <button type="button" class="secondary" data-bits="01111111110000000000000000000000">NaN</button>
+      </div>
+      <p id="decode-error" class="error" role="alert" hidden></p>
+    </form>
+  </section>
+  <section id="decode-solution" aria-live="polite" hidden></section>
+  <noscript>Az alkalmazáshoz engedélyezni kell a JavaScriptet.</noscript>
+</main>
+</body>
+</html>
