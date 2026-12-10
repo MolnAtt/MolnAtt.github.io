@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HF-1100-C</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro&amp;display=swap" rel="stylesheet">
+<link rel="shortcut icon" href="../../static/pic/favicon.ico" type="image/x-icon">
+<style>body{
+
+    background-color:black;
+
+    color: #cccccc;
+    font-family: "Source Code Pro", monospace;
+    font-size: 14pt;
+}
+
+a {
+    text-decoration: none;
+    color: #4875d8;
+}
+
+a:hover, a:focus {
+    color: #74baf3;
+}
+
+em {
+    color:rgb(230, 208, 12);
+    font-style: normal;
+}
+
+
+strong{
+    color: #ffffff;
+    font-weight: normal;
+    text-shadow: 0 0 5px #ffffff;
+}
+
+main{
+    display:grid;
+    justify-content: center;
+    justify-items: center;
+    margin-bottom: 3em;
+}
+
+article{
+    max-width: 50em;
+    padding:15px;
+    background-color: black;
+
+}
+
+.hivatkozas{
+}
+
+footer{
+    font-size: smaller;
+    display: grid;
+    row-gap: 1ex;
+    justify-items: center;
+
+}
+
+pre {overflow-x:auto; padding:1em; border:1px solid #555; line-height:1.6;}
+article {min-width:0;} main {display:block;max-width:52em;margin:auto auto 3em;}
+h2 {text-align:center;} p,li {line-height:1.6;}
+</style>
+<link rel="stylesheet" href="../../static/css/general.css">
+</head>
+<body>
+<header><h1><a href="../../index.html">Házi feladat</a></h1></header>
+<main>
+<h2>1100-C</h2>
+<article>
+<h3>Általános leírás</h3>
+<p>Törekedj arra, hogy szép, áttekinthető kódot írj! A feladatot egyszerű változókkal és számtani műveletekkel oldd meg! <strong>Elágazást, ciklust, listát vagy tömböt ne használj!</strong></p>
+<p>Úgy írd meg a programodat, hogy <strong>bármilyen, a feladatkiírásnak megfelelő bemenettel működjön</strong>, ne csak a példákban szereplő adatokkal!</p>
+<h3>1100-C – Cukorosztás</h3>
+<p>Egy zacskó cukrot szeretnénk egyenlően szétosztani a gyerekek között. Minden gyerek <em>ugyanannyi egész darab cukrot</em> kapjon, mégpedig a lehető legtöbbet! A cukrokat nem lehet feldarabolni. Ami nem osztható szét egyenlően, az a zacskóban marad.</p>
+<ol>
+<li>Kérd be a felhasználótól, hogy <em>hány darab cukor van</em>!</li>
+<li>Kérd be külön, hogy <em>hány gyerek között</em> kell szétosztani a cukrokat!</li>
+<li>Számítsd ki és írd ki, hogy <em>hány cukor jut egy gyereknek</em>!</li>
+<li>Számítsd ki és írd ki, hogy <em>hány cukor marad a zacskóban</em>!</li>
+<li>Számítsd ki és írd ki, hogy <em>hány cukrot kellene még venni</em> ahhoz, hogy minden gyerek az előbb kiszámított adagnál pontosan <em>eggyel több cukrot</em> kapjon!</li>
+</ol>
+<p>Az utolsó kérdésnél a zacskóban megmaradt cukrokat is felhasználhatjuk. Ha például minden gyereknek 4 cukor jutott, akkor azt kell kiszámítanod, hány további cukorra van szükség ahhoz, hogy összesen mindenkinek 5 jusson. Ha nem maradt cukor a zacskóban, akkor is mindenkinek kell még egy!</p>
+<p>Feltételezheted, hogy a cukrok száma 0 és 1 000 000 közötti egész szám, a gyerekek száma pedig 1 és 10 000 közötti egész szám. <strong>Nem kell ellenőrizned a bemenet helyességét, és nincs szükség hibakezelésre.</strong> Előfordulhat, hogy kevesebb cukor van, mint gyerek: ilyenkor egyelőre mindenkinek 0 cukor jut.</p>
+<h3>Példakimenet</h3>
+<p><strong>A program megjelenése pontosan kövesse az alábbi mintát!</strong> A kérdések és a válaszok szövege, az ékezetek, az írásjelek, a szóközök és a sortörések is egyezzenek meg. Más bemenet esetén természetesen a számértékek változnak. Ne írj ki további szöveget vagy üres sorokat!</p>
+<p>A kérdések után ugyanabban a sorban látható számokat a felhasználó gépeli be. A kérdőjel után egy szóköz áll; a további három sort a program írja ki.</p>
+<pre>Hány cukor van? 29
+Hány gyerek van? 6
+Egy gyereknek jutó cukrok száma: 4
+Megmaradó cukrok száma: 5
+Ahhoz, hogy mindenkinek eggyel több jusson, még ennyi cukor kell: 1</pre>
+<h3>További példa</h3>
+<pre>Hány cukor van? 30
+Hány gyerek van? 6
+Egy gyereknek jutó cukrok száma: 5
+Megmaradó cukrok száma: 0
+Ahhoz, hogy mindenkinek eggyel több jusson, még ennyi cukor kell: 6</pre>
+
+<section aria-labelledby="kis-segitseg">
+<h3 id="kis-segitseg">Kis segítség az induláshoz</h3>
+<p>Ha valamelyik parancs még nem ugrik be, itt egy kis emlékeztető. Próbáld ki bátran a példákat, majd használd őket a saját programodban!</p>
+<h4>Kiírás: Write és WriteLine</h4>
+<p>A <code>Console.Write</code> kiírja a zárójelben megadott szöveget, és <em>ugyanabban a sorban marad</em>. A <code>Console.WriteLine</code> a kiírás után <em>új sort kezd</em>.</p>
+<pre><code>Console.Write("Szia, ");
+Console.WriteLine("Anna!");
+Console.WriteLine("Jó munkát!");</code></pre>
+<p>Ezt látod:</p>
+<pre>Szia, Anna!
+Jó munkát!</pre>
+<p>Kérdés kiírásához jól jön a <code>Write</code>: így a választ a kérdés mellé lehet begépelni. A szöveg végén hagyj egy szóközt!</p>
+<h4>Beolvasás és egész számok</h4>
+<p>Az <code>int</code> egész számot tároló típus. Például az <code>int darab = 12;</code> létrehoz egy <code>darab</code> nevű változót, és 12-t tesz bele. Az <code>=</code> itt értékadást jelent.</p>
+<pre><code>Console.Write("Hány ceruzád van? ");
+int ceruzak = int.Parse(Console.ReadLine());</code></pre>
+<p>A <code>Console.ReadLine()</code> megvárja, amíg beírsz valamit és Entert nyomsz, majd a beírt sort <em>szövegként</em> adja vissza. Az <code>int.Parse(...)</code> ebből egész számot készít, amelyet eltárolunk a <code>ceruzak</code> változóban. Így már számolhatunk vele! Ebben a feladatban biztosan megfelelő számot kapsz, ezért hibakezeléssel nem kell foglalkoznod.</p>
+<h4>Számolás int változókkal</h4>
+<p>Változókkal ugyanúgy számolhatsz, mint számokkal. Legyen most <code>int a = 17;</code> és <code>int b = 5;</code>!</p>
+<table>
+<thead><tr><th scope="col">Művelet</th><th scope="col">Példa</th><th scope="col">Eredmény</th></tr></thead>
+<tbody>
+<tr><td>Összeadás</td><td><code>a + b</code></td><td>22</td></tr>
+<tr><td>Kivonás</td><td><code>a - b</code></td><td>12</td></tr>
+<tr><td>Szorzás</td><td><code>a * b</code></td><td>85</td></tr>
+<tr><td>Egész osztás</td><td><code>a / b</code></td><td>3</td></tr>
+<tr><td>Osztási maradék</td><td><code>a % b</code></td><td>2</td></tr>
+</tbody>
+</table>
+<p><strong>Két int osztásakor a törtrész elmarad, nem kerekítünk!</strong> A 17-ben az 5 háromszor van meg, és 2 marad: ezért <code>17 / 5</code> értéke 3, a <code>17 % 5</code> értéke pedig 2. A <code>%</code> itt nem százalékszámítást jelent. Nullával osztani és nulla szerinti maradékot képezni nem lehet.</p>
+<p>A <code>*</code>, <code>/</code> és <code>%</code> megelőzi a <code>+</code> és <code>-</code> műveletet. Zárójelekkel megadhatod, mit számoljon ki először a program: például <code>(a + b) * 2</code> értéke 44.</p>
+<h4>„Lyukasszuk ki” a szöveget!</h4>
+<p>A szöveget dupla idézőjelek közé írjuk. Ha az első idézőjel elé egy <code>$</code> jelet teszel, a szövegbe <em>kapcsos zárójelekkel lyukakat készíthetsz</em>: a program ezek helyére a bennük szereplő változó értékét illeszti. Ezt hívjuk <em>interpolált stringnek</em>.</p>
+<pre><code>int ceruzak = 12;
+Console.WriteLine($"A tolltartóban {ceruzak} ceruza van.");</code></pre>
+<p>A kiírt szöveg:</p>
+<pre>A tolltartóban 12 ceruza van.</pre>
+<p>Több „lyuk” is lehet, sőt egy lyukba számítás is kerülhet:</p>
+<pre><code>int piros = 3;
+int kek = 4;
+Console.WriteLine($"{piros} piros és {kek} kék ceruzám van.");
+Console.WriteLine($"Ez összesen {piros + kek} ceruza.");</code></pre>
+<p>Ne feledd a <code>$</code> jelet: nélküle a <code>{ceruzak}</code> egyszerű szövegként jelenne meg! A példák C#-utasításait a <code>Main</code> metódusba írd, és ügyelj a sorvégi pontosvesszőkre.</p>
+</section>
+</article>
+</main>
+<footer><a href="mailto:molnar.attila@szlgbp.hu">molnar.attila@szlgbp.hu</a></footer>
+</body>
+</html>
