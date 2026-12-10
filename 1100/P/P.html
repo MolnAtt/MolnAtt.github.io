@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HF-1100-P</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro&amp;display=swap" rel="stylesheet">
+<link rel="shortcut icon" href="../../static/pic/favicon.ico" type="image/x-icon">
+<style>body{
+
+    background-color:black;
+
+    color: #cccccc;
+    font-family: "Source Code Pro", monospace;
+    font-size: 14pt;
+}
+
+a {
+    text-decoration: none;
+    color: #4875d8;
+}
+
+a:hover, a:focus {
+    color: #74baf3;
+}
+
+em {
+    color:rgb(230, 208, 12);
+    font-style: normal;
+}
+
+
+strong{
+    color: #ffffff;
+    font-weight: normal;
+    text-shadow: 0 0 5px #ffffff;
+}
+
+main{
+    display:grid;
+    justify-content: center;
+    justify-items: center;
+    margin-bottom: 3em;
+}
+
+article{
+    max-width: 50em;
+    padding:15px;
+    background-color: black;
+
+}
+
+.hivatkozas{
+}
+
+footer{
+    font-size: smaller;
+    display: grid;
+    row-gap: 1ex;
+    justify-items: center;
+
+}
+
+pre {overflow-x:auto; padding:1em; border:1px solid #555; line-height:1.6;}
+article {min-width:0;} main {display:block;max-width:52em;margin:auto auto 3em;}
+h2 {text-align:center;} p,li {line-height:1.6;}
+</style>
+<link rel="stylesheet" href="../../static/css/general.css">
+</head>
+<body>
+<header><h1><a href="../../index.html">Házi feladat</a></h1></header>
+<main>
+<h2>1100-P</h2>
+<article>
+<h3>Általános leírás</h3>
+<p>Törekedj arra, hogy szép, áttekinthető kódot írj! A feladatot egyszerű változókkal és számtani műveletekkel oldd meg! <strong>Elágazást, ciklust, listát vagy tömböt ne használj!</strong></p>
+<p>Úgy írd meg a programodat, hogy <strong>bármilyen, a feladatkiírásnak megfelelő bemenettel működjön</strong>, ne csak a példákban szereplő adatokkal!</p>
+<h3>1100-P – Fizetés érmékkel</h3>
+<p>Egy összeget pontosan szeretnénk kifizetni, kizárólag <em>200, 100, 50, 20, 10 és 5 forintos érmékkel</em>. Mindegyik érméből tetszőlegesen sok áll rendelkezésünkre. Úgy fizessünk, hogy <strong>összesen a lehető legkevesebb érmét használjuk fel</strong>!</p>
+<ol>
+<li>Kérd be a felhasználótól a <em>fizetendő összeget forintban</em>!</li>
+<li>Számítsd ki, hogy az egyes érmékből hány darabra van szükség!</li>
+<li>Írd ki mind a hat érme darabszámát, külön sorokba, a legnagyobb értékű érmétől a legkisebb felé haladva!</li>
+</ol>
+<p><strong>Minden érme szerepeljen a kimenetben akkor is, ha nincs rá szükség: ilyenkor a darabszáma 0 legyen!</strong> Az összeget pontosan kell kifizetni; túlfizetéssel és visszajáróval ne számolj! Ha a fizetendő összeg 0 Ft, mind a hat darabszám 0.</p>
+<p>Feltételezheted, hogy a felhasználó 0 és 1 000 000 közötti, <em>5-tel osztható egész számot</em> ad meg. <strong>Nem kell ellenőrizned a bemenet helyességét, és nincs szükség hibakezelésre vagy kerekítésre.</strong></p>
+<h3>Példakimenet</h3>
+<p><strong>A program megjelenése pontosan kövesse az alábbi mintát!</strong> A kérdés és a válaszok szövege, az ékezetek, az írásjelek, a szóközök és a sortörések is egyezzenek meg. Más bemenet esetén természetesen a számértékek változnak. Ne írj ki további szöveget vagy üres sorokat!</p>
+<p>A kérdés után ugyanabban a sorban látható összeget a felhasználó gépeli be. A kérdőjel után egy szóköz áll; a további hat sort a program írja ki.</p>
+<pre>Mennyi a fizetendő összeg forintban? 865
+200 Ft: 4 db
+100 Ft: 0 db
+50 Ft: 1 db
+20 Ft: 0 db
+10 Ft: 1 db
+5 Ft: 1 db</pre>
+<h3>További példa</h3>
+<pre>Mennyi a fizetendő összeg forintban? 385
+200 Ft: 1 db
+100 Ft: 1 db
+50 Ft: 1 db
+20 Ft: 1 db
+10 Ft: 1 db
+5 Ft: 1 db</pre>
+</article>
+</main>
+<footer><a href="mailto:molnar.attila@szlgbp.hu">molnar.attila@szlgbp.hu</a></footer>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="hu"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HF-1100-Pi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro&amp;display=swap" rel="stylesheet">
+<link rel="shortcut icon" href="../../static/pic/favicon.ico" type="image/x-icon">
+<style>body{background-color:black;color:#cccccc;font-family:"Source Code Pro",monospace;font-size:14pt}a{text-decoration:none;color:#4875d8}a:hover,a:focus{color:#74baf3}em{color:rgb(230,208,12);font-style:normal}strong{color:white;font-weight:normal;text-shadow:0 0 5px white}main{max-width:52em;margin:auto auto 3em}article{max-width:50em;padding:15px;background:black;min-width:0}h2{text-align:center}p,li{line-height:1.6}pre{overflow-x:auto;padding:1em;border:1px solid #555;line-height:1.6}code{font-family:inherit}footer{font-size:smaller;display:grid;row-gap:1ex;justify-items:center}</style><link rel="stylesheet" href="../../static/css/general.css"></head>
+<body><header><h1><a href="../../index.html">Házi feladat</a></h1></header>
+<main><h2>1100-Pi</h2><article><h3>Általános leírás</h3>
+<p>Törekedj arra, hogy szép, áttekinthető kódot írj! A számításokhoz <em>double</em> típusú változókat használj! <strong>Elágazást, ciklust, listát vagy tömböt ne használj!</strong></p>
+<p>A program bármilyen, a feladatkiírásnak megfelelő bemenettel működjön! A felhasználó tizedesvesszővel és tizedesponttal is megadhatja a számokat: például a <em>2,5</em> és a <em>2.5</em> ugyanazt jelentse. A kétféle jelölést egy futáson belül is használhatja.</p><h3>1100-Pi – Pizzaár-összehasonlítás</h3>
+<p>Két kör alakú pizza árát szeretnénk összehasonlítani úgy, hogy a méretüket is figyelembe vesszük. Készíts programot, amely mindkét pizza területét és a <em>100 cm²-re jutó árát</em> kiszámítja!</p>
+<ol>
+<li>Kérd be az első pizza átmérőjét centiméterben, majd az árát forintban!</li>
+<li>Kérd be a második pizza átmérőjét centiméterben, majd az árát forintban!</li>
+<li>Írd ki az első pizza területét cm²-ben és a 100 cm²-re jutó árát forintban!</li>
+<li>Írd ki ugyanezeket a második pizzára is!</li>
+</ol>
+<p>Minden bekért adat pozitív szám. A programnak nem kell eldöntenie, melyik pizza éri meg jobban: ezt a felhasználó a kiírt egységárakból állapíthatja meg. A pizzák vastagságával és feltéteivel nem foglalkozunk.</p>
+<h3>Segítség – a kör területe és a Math.PI</h3>
+<p>A kör területe <em>T = r · r · π</em>, ahol <em>r</em> a sugár, azaz az átmérő fele. A 100 cm²-re jutó ár a pizza árának és területének hányadosa, megszorozva 100-zal.</p>
+<p>A C# <code>Math.PI</code> konstansa a π szám <code>double</code> típusú közelítő értéke, körülbelül <em>3,141592653589793</em>. Konstans, tehát az értékét nem változtatjuk meg. <strong>Ne a 3,14 értékkel számolj, hanem a Math.PI konstanssal!</strong> A neve után nem kell zárójel, mert nem metódus.</p>
+<pre><code>double terulet = sugar * sugar * Math.PI;</code></pre><h3>Segítség – tizedesvessző és tizedespont</h3>
+<p>A <code>Console.ReadLine()</code> szöveget olvas be. A szöveg <code>Replace</code> metódusa egy karakter minden előfordulását egy másik karakterre cseréli, és az így kapott új szöveget adja vissza.</p>
+<pre><code>string szoveg = Console.ReadLine();
+string atalakitott = szoveg.Replace('.', ',');</code></pre>
+<p>A <code>Replace('.', ',')</code> minden pontot vesszőre cserél: a <code>"2.5"</code> eredménye <code>"2,5"</code>, míg a <code>"2,5"</code> változatlan marad. Az egyszeres idézőjelek egy-egy karaktert jelölnek. A művelet nem módosítja az eredeti szöveget, ezért a visszaadott értéket kell felhasználni. Fordítva is működik: a <code>Replace(',', '.')</code> a vesszőket pontokra cseréli.</p>
+<p>A <code>double.Parse</code> a szöveget számmá alakítja, de a tizedesjel értelmezése a program kulturális beállításától függ. Ahhoz, hogy az alábbi, vesszőre cserélő megoldás minden gépen ugyanúgy működjön, a forrásfájl elején, a többi <code>using</code> sor között szerepeljen:</p>
+<pre><code>using System.Globalization;</code></pre>
+<p>A <code>Main</code> metódus elején, még a beolvasások és kiírások előtt állítsd be a magyar számformátumot:</p>
+<pre><code>CultureInfo.CurrentCulture = new CultureInfo("hu-HU");</code></pre>
+<p>Ezután egy <code>double</code> változóba így olvashatsz be mindkét tizedesjellel megadott számot:</p>
+<pre><code>double ertek = double.Parse(Console.ReadLine().Replace('.', ','));</code></pre>
+<p>Ezt a beolvasási megoldást minden bekért számnál alkalmazd! Feltételezheted, hogy a bemenet érvényes szám, ezreselválasztó, mértékegység és százalékjel nélkül. <strong>Nem kell hibakezelést készítened.</strong></p>
+<h3>Segítség – két tizedesjegy kiírása</h3>
+<p>Az <code>F2</code> formátum pontosan két tizedesjeggyel jeleníti meg a számot. A fenti magyar beállítás mellett a kimenet tizedesvesszőt használ, függetlenül a bemeneti tizedesjeltől.</p>
+<pre><code>Console.WriteLine($"Az érték: {ertek:F2}");</code></pre>
+<p>A számításokat az eredeti, nem kerekített értékekkel végezd; csak a kiírásnál formázd az eredményt!</p><h3>Példakimenet</h3>
+<p><strong>A program megjelenése pontosan kövesse az alábbi mintát!</strong> Egyezzen meg a szöveg, az ékezetek, az írásjelek, a szóközök és a sortörések is! Más bemenet esetén a számértékek változnak. Minden kiszámított eredményt <em>két tizedesjeggyel és tizedesvesszővel</em> írj ki! Ne írj ki további szöveget vagy üres sorokat!</p>
+<p>A kérdések után ugyanabban a sorban álló számokat a felhasználó írja be. A kérdőjel után egy szóköz szerepel. A példában szándékosan mindkét tizedesjel előfordul.</p><pre>Mekkora az első pizza átmérője centiméterben? 32,0
+Mennyi az első pizza ára forintban? 2490
+Mekkora a második pizza átmérője centiméterben? 45.0
+Mennyi a második pizza ára forintban? 3990
+Az első pizza területe: 804,25 cm²
+Az első pizza ára 100 cm²-re: 309,61 Ft
+A második pizza területe: 1590,43 cm²
+A második pizza ára 100 cm²-re: 250,88 Ft</pre></article></main>
+<footer><a href="mailto:molnar.attila@szlgbp.hu">molnar.attila@szlgbp.hu</a></footer></body></html>

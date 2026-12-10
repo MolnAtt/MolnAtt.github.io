@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HF-1100-Cs</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro&amp;display=swap" rel="stylesheet">
+<link rel="shortcut icon" href="../../static/pic/favicon.ico" type="image/x-icon">
+<style>body{
+
+    background-color:black;
+
+    color: #cccccc;
+    font-family: "Source Code Pro", monospace;
+    font-size: 14pt;
+}
+
+a {
+    text-decoration: none;
+    color: #4875d8;
+}
+
+a:hover, a:focus {
+    color: #74baf3;
+}
+
+em {
+    color:rgb(230, 208, 12);
+    font-style: normal;
+}
+
+
+strong{
+    color: #ffffff;
+    font-weight: normal;
+    text-shadow: 0 0 5px #ffffff;
+}
+
+main{
+    display:grid;
+    justify-content: center;
+    justify-items: center;
+    margin-bottom: 3em;
+}
+
+article{
+    max-width: 50em;
+    padding:15px;
+    background-color: black;
+
+}
+
+.hivatkozas{
+}
+
+footer{
+    font-size: smaller;
+    display: grid;
+    row-gap: 1ex;
+    justify-items: center;
+
+}
+
+pre {overflow-x:auto; padding:1em; border:1px solid #555; line-height:1.6;}
+article {min-width:0;} main {display:block;max-width:52em;margin:auto auto 3em;}
+h2 {text-align:center;} p,li {line-height:1.6;}
+</style>
+<link rel="stylesheet" href="../../static/css/general.css">
+</head>
+<body>
+<header><h1><a href="../../index.html">Házi feladat</a></h1></header>
+<main>
+<h2>1100-Cs</h2>
+<article>
+<h3>Általános leírás</h3>
+<p>Törekedj arra, hogy szép, áttekinthető kódot írj! A feladatot egyszerű változókkal és ciklussal oldd meg; listát vagy tömböt ne használj!</p>
+<p>Úgy írd meg a programodat, hogy <strong>bármilyen, a feladatkiírásnak megfelelő bemenettel működjön</strong>, ne csak a példában szereplő adatokkal!</p>
+<h3>1100-Cs – Csengetési rend</h3>
+<p>Készíts programot, amely a felhasználó által megadott adatok alapján kiírja egy iskola csengetési rendjét! Minden tanítási óra azonos hosszúságú, és minden két egymást követő óra között ugyanannyi ideig tart a szünet.</p>
+<ol>
+<li>Kérd be az első tanítási óra kezdési időpontját: <em>külön az órát, majd külön a percet</em>!</li>
+<li>Kérd be egy tanítási óra <em>hosszát percekben</em>!</li>
+<li>Kérd be a <em>szünet hosszát percekben</em>!</li>
+<li>Kérd be, hogy <em>hány tanítási óra</em> lesz aznap!</li>
+<li>Írd ki a csengetési rendet: minden sorban szerepeljen az óra sorszáma, kezdési és befejezési időpontja!</li>
+</ol>
+<p>Az első tanítási óra a megadott időpontban kezdődik. Minden további óra az előző óra befejezése után, a megadott szünet elteltével kezdődik. Az utolsó óra utáni szünetet nem kell kiírnod.</p>
+<p>Az időpontokat <em>ÓÓ:PP</em> alakban jelenítsd meg: az óra és a perc is mindig két számjegyből álljon, például <em>08:05</em>! Az egyes órák adatait külön sorba írd, a minta szerinti elválasztással!</p>
+<p>Feltételezheted, hogy a felhasználó mindig megfelelő egész számot ad meg: a kezdési óra 0 és 23, a perc 0 és 59 közé esik, a tanítási órák hossza és száma pozitív, a szünet hossza pedig nemnegatív. A megadott csengetési rend még aznap, éjfél előtt véget ér. <strong>Nem kell ellenőrizned a bemenet helyességét, és nincs szükség hibakezelésre.</strong></p>
+<h3>Példakimenet</h3>
+<p><strong>A program megjelenése pontosan kövesse az alábbi mintát!</strong> A kérdések és a válaszok szövege, az ékezetek, az írásjelek, a szóközök és a sortörések is egyezzenek meg. Más bemenet esetén természetesen a számértékek és a kiírt tanítási órák száma változnak. Ne írj ki további szöveget vagy üres sorokat!</p>
+<p>A kérdések után ugyanabban a sorban látható számokat a felhasználó gépeli be. A kérdőjel után egy szóköz áll. A „Csengetési rend:” sort és az utána következő sorokat a program írja ki. A kezdési és befejezési időpont között egy szóköz, egy kötőjel és egy szóköz szerepel.</p>
+<pre>Hány órakor kezdődik az első tanítási óra (óra)? 8
+Hány órakor kezdődik az első tanítási óra (perc)? 15
+Hány perces egy tanítási óra? 45
+Hány perces egy szünet? 10
+Hány tanítási óra lesz? 6
+Csengetési rend:
+1. óra: 08:15 - 09:00
+2. óra: 09:10 - 09:55
+3. óra: 10:05 - 10:50
+4. óra: 11:00 - 11:45
+5. óra: 11:55 - 12:40
+6. óra: 12:50 - 13:35</pre>
+</article>
+</main>
+<footer><a href="mailto:molnar.attila@szlgbp.hu">molnar.attila@szlgbp.hu</a></footer>
+</body>
+</html>

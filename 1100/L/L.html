@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="hu"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>HF-1100-L</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Source+Code+Pro&amp;display=swap" rel="stylesheet">
+<link rel="shortcut icon" href="../../static/pic/favicon.ico" type="image/x-icon">
+<style>body{background-color:black;color:#cccccc;font-family:"Source Code Pro",monospace;font-size:14pt}a{text-decoration:none;color:#4875d8}a:hover,a:focus{color:#74baf3}em{color:rgb(230,208,12);font-style:normal}strong{color:white;font-weight:normal;text-shadow:0 0 5px white}main{max-width:52em;margin:auto auto 3em}article{max-width:50em;padding:15px;background:black;min-width:0}h2{text-align:center}p,li{line-height:1.6}pre{overflow-x:auto;padding:1em;border:1px solid #555;line-height:1.6}code{font-family:inherit}footer{font-size:smaller;display:grid;row-gap:1ex;justify-items:center}</style><link rel="stylesheet" href="../../static/css/general.css"></head>
+<body><header><h1><a href="../../index.html">Házi feladat</a></h1></header>
+<main><h2>1100-L</h2><article><h3>Általános leírás</h3>
+<p>Törekedj arra, hogy szép, áttekinthető kódot írj! A számításokhoz <em>double</em> típusú változókat használj! <strong>Elágazást, ciklust, listát vagy tömböt ne használj!</strong></p>
+<p>A program bármilyen, a feladatkiírásnak megfelelő bemenettel működjön! A felhasználó tizedesvesszővel és tizedesponttal is megadhatja a számokat: például a <em>2,5</em> és a <em>2.5</em> ugyanazt jelentse. A kétféle jelölést egy futáson belül is használhatja.</p><h3>1100-L – Limonádékeverés</h3>
+<p>Limonádét készítünk egy egyszerűsített recept szerint, amelyben csak <em>citromlé és víz</em> szerepel. Feltételezzük, hogy a két folyadék térfogata összeadódik.</p>
+<ol>
+<li>Kérd be, hogy összesen <em>hány liter limonádét</em> szeretnénk készíteni!</li>
+<li>Kérd be, hogy az elkészült limonádé térfogatának <em>hány százaléka legyen citromlé</em>!</li>
+<li>Számítsd ki és írd ki a szükséges citromlé mennyiségét <em>deciliterben</em>!</li>
+<li>Számítsd ki és írd ki a szükséges víz mennyiségét <em>literben</em>!</li>
+</ol>
+<p>A limonádé mennyisége pozitív szám, a citromlé aránya pedig 0 és 100 közötti szám, a két határértéket is beleértve. A százalékot számként kell megadni: például 12,5%-hoz <em>12,5</em> vagy <em>12.5</em> a bemenet, százalékjel nélkül.</p>
+<h3>Segítség – százalék és mértékegység</h3>
+<p>A citromlé literben megadott mennyiségét úgy kapod meg, hogy a teljes mennyiséget megszorzod a megadott százalékkal, majd elosztod 100-zal. A víz a teljes mennyiség fennmaradó része. <em>1 liter = 10 deciliter.</em> Ügyelj arra, hogy a citromlé és a víz eredményét eltérő mértékegységben kell kiírnod!</p><h3>Segítség – tizedesvessző és tizedespont</h3>
+<p>A <code>Console.ReadLine()</code> szöveget olvas be. A szöveg <code>Replace</code> metódusa egy karakter minden előfordulását egy másik karakterre cseréli, és az így kapott új szöveget adja vissza.</p>
+<pre><code>string szoveg = Console.ReadLine();
+string atalakitott = szoveg.Replace('.', ',');</code></pre>
+<p>A <code>Replace('.', ',')</code> minden pontot vesszőre cserél: a <code>"2.5"</code> eredménye <code>"2,5"</code>, míg a <code>"2,5"</code> változatlan marad. Az egyszeres idézőjelek egy-egy karaktert jelölnek. A művelet nem módosítja az eredeti szöveget, ezért a visszaadott értéket kell felhasználni. Fordítva is működik: a <code>Replace(',', '.')</code> a vesszőket pontokra cseréli.</p>
+<p>A <code>double.Parse</code> a szöveget számmá alakítja, de a tizedesjel értelmezése a program kulturális beállításától függ. Ahhoz, hogy az alábbi, vesszőre cserélő megoldás minden gépen ugyanúgy működjön, a forrásfájl elején, a többi <code>using</code> sor között szerepeljen:</p>
+<pre><code>using System.Globalization;</code></pre>
+<p>A <code>Main</code> metódus elején, még a beolvasások és kiírások előtt állítsd be a magyar számformátumot:</p>
+<pre><code>CultureInfo.CurrentCulture = new CultureInfo("hu-HU");</code></pre>
+<p>Ezután egy <code>double</code> változóba így olvashatsz be mindkét tizedesjellel megadott számot:</p>
+<pre><code>double ertek = double.Parse(Console.ReadLine().Replace('.', ','));</code></pre>
+<p>Ezt a beolvasási megoldást minden bekért számnál alkalmazd! Feltételezheted, hogy a bemenet érvényes szám, ezreselválasztó, mértékegység és százalékjel nélkül. <strong>Nem kell hibakezelést készítened.</strong></p>
+<h3>Segítség – két tizedesjegy kiírása</h3>
+<p>Az <code>F2</code> formátum pontosan két tizedesjeggyel jeleníti meg a számot. A fenti magyar beállítás mellett a kimenet tizedesvesszőt használ, függetlenül a bemeneti tizedesjeltől.</p>
+<pre><code>Console.WriteLine($"Az érték: {ertek:F2}");</code></pre>
+<p>A számításokat az eredeti, nem kerekített értékekkel végezd; csak a kiírásnál formázd az eredményt!</p><h3>Példakimenet</h3>
+<p><strong>A program megjelenése pontosan kövesse az alábbi mintát!</strong> Egyezzen meg a szöveg, az ékezetek, az írásjelek, a szóközök és a sortörések is! Más bemenet esetén a számértékek változnak. Minden kiszámított eredményt <em>két tizedesjeggyel és tizedesvesszővel</em> írj ki! Ne írj ki további szöveget vagy üres sorokat!</p>
+<p>A kérdések után ugyanabban a sorban álló számokat a felhasználó írja be. A kérdőjel után egy szóköz szerepel. A példában szándékosan mindkét tizedesjel előfordul.</p><pre>Hány liter limonádét készítünk? 2,5
+Hány százalék citromlé legyen benne? 12.4
+A szükséges citromlé: 3,10 dl
+A szükséges víz: 2,19 l</pre></article></main>
+<footer><a href="mailto:molnar.attila@szlgbp.hu">molnar.attila@szlgbp.hu</a></footer></body></html>
