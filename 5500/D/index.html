@@ -58,7 +58,11 @@
     public int Darab { get; set; }
 }</code></pre></div></div>
 <div class="data-notes"><div><p><strong>azon / Azon:</strong> az értékesítési tétel egyedi azonosítója.</p><p><strong>cim / Cim:</strong> az eladott könyv címe.</p><p><strong>mufaj / Mufaj:</strong> a könyv műfaja.</p><p><strong>kiado / Kiado:</strong> a könyv kiadója.</p></div><div><p><strong>uzlet / Uzlet:</strong> az üzlet neve.</p><p><strong>ar / Ar:</strong> egy példány ára forintban.</p><p><strong>darab / Darab:</strong> az eladott példányok száma.</p></div></div>
-<div class="setup"><details><summary>SQL – az adatok feltöltése (INSERT INTO)</summary><div class="copybar"><button class="copy" data-copy="sql-all" type="button">Teljes SQL inicializálás másolása</button></div><pre><code id="sql-all">CREATE TABLE eladas (
+<div class="setup"><details><summary>SQL – az adatok feltöltése (INSERT INTO)</summary><div class="copybar"><button class="copy" data-copy="sql-all" type="button">Teljes SQL inicializálás másolása</button></div><pre><code id="sql-all">CREATE DATABASE IF NOT EXISTS feladatsor_5500_d;
+USE feladatsor_5500_d;
+
+DROP TABLE IF EXISTS eladas;
+CREATE TABLE eladas (
     azon INT PRIMARY KEY,
     cim VARCHAR(100) NOT NULL,
     mufaj VARCHAR(30) NOT NULL,

@@ -46,7 +46,11 @@
     public int Ido { get; set; }
 }</code></pre></div></div>
 <div class="data-notes"><div><p><strong>azon / Azon:</strong> a résztvevő egyedi azonosítója.</p><p><strong>osztaly / Osztaly:</strong> a résztvevő osztálya.</p></div><div><p><strong>pont / Pont:</strong> elért pontszám (0–100).</p><p><strong>ido / Ido:</strong> a versenyen eltöltött idő percben.</p></div></div>
-<div class="setup"><details><summary>SQL – az adatok feltöltése (INSERT INTO)</summary><div class="copybar"><button class="copy" type="button" data-copy="sql-all">Teljes SQL inicializálás másolása</button></div><pre><code id="sql-all">CREATE TABLE eredmeny (
+<div class="setup"><details><summary>SQL – az adatok feltöltése (INSERT INTO)</summary><div class="copybar"><button class="copy" type="button" data-copy="sql-all">Teljes SQL inicializálás másolása</button></div><pre><code id="sql-all">CREATE DATABASE IF NOT EXISTS feladatsor_5500_a;
+USE feladatsor_5500_a;
+
+DROP TABLE IF EXISTS eredmeny;
+CREATE TABLE eredmeny (
     azon INT PRIMARY KEY,
     nev VARCHAR(80) NOT NULL,
     osztaly VARCHAR(3) NOT NULL,

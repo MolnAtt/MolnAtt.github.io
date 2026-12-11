@@ -51,7 +51,11 @@
     public DateTime Vege { get; set; }
 }</code></pre></div></div>
 <div class="data-notes"><div><p><strong>azon / Azon:</strong> a foglalás egyedi azonosítója.</p><p><strong>nev / Nev:</strong> a tanuló neve.</p><p><strong>osztaly / Osztaly:</strong> a tanuló osztálya.</p><p><strong>terem / Terem:</strong> a számítógépterem kódja.</p></div><div><p><strong>kezdet / Kezdet:</strong> a foglalás kezdete (dátum és idő).</p><p><strong>vege / Vege:</strong> a foglalás vége (dátum és idő).</p><p>Excelben a két időpont valódi dátum-idő érték, nem szöveg.</p></div></div>
-<div class="setup"><details><summary>SQL – az adatok feltöltése (INSERT INTO)</summary><div class="copybar"><button class="copy" data-copy="sql-all" type="button">Teljes SQL inicializálás másolása</button></div><pre><code id="sql-all">CREATE TABLE foglalas (
+<div class="setup"><details><summary>SQL – az adatok feltöltése (INSERT INTO)</summary><div class="copybar"><button class="copy" data-copy="sql-all" type="button">Teljes SQL inicializálás másolása</button></div><pre><code id="sql-all">CREATE DATABASE IF NOT EXISTS feladatsor_5500_b;
+USE feladatsor_5500_b;
+
+DROP TABLE IF EXISTS foglalas;
+CREATE TABLE foglalas (
     azon INT PRIMARY KEY,
     nev VARCHAR(80) NOT NULL,
     osztaly VARCHAR(3) NOT NULL,

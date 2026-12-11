@@ -53,7 +53,11 @@
     public bool Angolul { get; set; }
 }</code></pre></div></div>
 <div class="data-notes"><div><p><strong>azon / Azon:</strong> a beosztás egyedi azonosítója.</p><p><strong>nev / Nev:</strong> a segítő diák neve.</p><p><strong>osztaly / Osztaly:</strong> a diák osztálya.</p><p><strong>kezdet / Kezdet:</strong> a szolgálat kezdő időpontja.</p><p><strong>vege / Vege:</strong> a szolgálat befejező időpontja.</p></div><div><p><strong>tapasztalt / Tapasztalt:</strong> segített-e már korábban nyílt napon?</p><p><strong>angolul / Angolul:</strong> vállal-e angol nyelvű tájékoztatást?</p><p>A logikai értékek Excelben IGAZ/HAMIS, SQL-ben TRUE/FALSE (MySQL-ben 1/0), C#-ban true/false alakban szerepelnek.</p></div></div>
-<div class="setup"><details><summary>SQL – az adatok feltöltése (INSERT INTO)</summary><div class="copybar"><button class="copy" data-copy="sql-all" type="button">Teljes SQL inicializálás másolása</button></div><pre><code id="sql-all">CREATE TABLE beosztas (
+<div class="setup"><details><summary>SQL – az adatok feltöltése (INSERT INTO)</summary><div class="copybar"><button class="copy" data-copy="sql-all" type="button">Teljes SQL inicializálás másolása</button></div><pre><code id="sql-all">CREATE DATABASE IF NOT EXISTS feladatsor_5500_c;
+USE feladatsor_5500_c;
+
+DROP TABLE IF EXISTS beosztas;
+CREATE TABLE beosztas (
     azon INT PRIMARY KEY,
     nev VARCHAR(80) NOT NULL,
     osztaly VARCHAR(3) NOT NULL,
